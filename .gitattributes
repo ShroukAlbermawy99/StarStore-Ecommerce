@@ -1,0 +1,2 @@
+# Keep GitHub language stats focused on app code (TypeScript).
+*.css linguist-detectable=false
