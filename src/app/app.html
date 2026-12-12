@@ -1,0 +1,15 @@
+<div class="app-shell flex min-h-screen w-full max-w-full flex-col items-center overflow-x-clip bg-[var(--ss-bg)]">
+  <app-navbar />
+  <router-outlet />
+
+  @if (showTopArrow()) {
+    <button
+      type="button"
+      class="to-top-arrow"
+      (click)="scrollToTop()"
+      aria-label="Back to top"
+    >
+      ↑
+    </button>
+  }
+</div>

@@ -1,0 +1,128 @@
+<section class="orders-page" aria-labelledby="orders-heading">
+  <div class="orders-inner">
+    <a routerLink="/" class="back-link">← Back to StarStore</a>
+
+    <header class="orders-header">
+      <p class="orders-kicker">
+        {{ auth.isAdmin() ? 'Admin tracker' : 'Delivery tracker' }}
+      </p>
+      <h1 id="orders-heading" class="orders-title">{{ heading() }}</h1>
+      <p class="orders-sub">
+        Signed in as <strong>{{ auth.user()?.name }}</strong>
+        ({{ auth.user()?.role }}) · {{ orders.count() }} order{{ orders.count() === 1 ? '' : 's' }}
+        @if (orders.activeCount()) {
+          · {{ orders.activeCount() }} in progress
+        }
+      </p>
+      <p class="orders-note">{{ subtitle() }}</p>
+    </header>
+
+    @if (notice(); as message) {
+      <p class="orders-banner" role="status">{{ message }}</p>
+    }
+
+    @if (!orders.count()) {
+      <div class="empty-panel">
+        <p>
+          @if (auth.isAdmin()) {
+            No orders in the store yet.
+          } @else {
+            No orders on your account yet. Buy an item or check out your cart to start tracking.
+          }
+        </p>
+        <div class="empty-actions">
+          <a routerLink="/" class="ss-buy-btn">Shop now</a>
+          <a routerLink="/cart" class="ghost-btn">View cart</a>
+        </div>
+      </div>
+    } @else {
+      <div class="orders-list">
+        @for (order of orders.visibleOrders(); track order.id) {
+          <article class="order-card">
+            <div class="order-top">
+              <div>
+                <p class="order-id">{{ order.id }}</p>
+                <p class="order-meta">
+                  {{ order.createdAt | date: 'MMM d, y · h:mm a' }} ·
+                  Bank transfer
+                  @if (order.bankPayment?.paymentReference; as ref) {
+                    · Ref {{ ref }}
+                  }
+                </p>
+                @if (auth.isAdmin()) {
+                  <p class="order-owner">
+                    Customer: {{ order.userName }} · {{ order.userEmail }}
+                  </p>
+                }
+              </div>
+              <div class="order-status-chip" [attr.data-status]="order.status">
+                {{ orders.statusLabel(order.status) }}
+              </div>
+            </div>
+
+            <ol class="tracker" aria-label="Order progress">
+              @for (step of steps; track step; let i = $index) {
+                <li
+                  class="tracker-step"
+                  [class.tracker-step--done]="i <= stepIndex(order.status)"
+                  [class.tracker-step--current]="i === stepIndex(order.status)"
+                >
+                  <span class="tracker-dot"></span>
+                  <span class="tracker-label">{{ orders.statusLabel(step) }}</span>
+                </li>
+              }
+            </ol>
+
+            <div class="order-items">
+              @for (item of order.items; track item.id) {
+                <div class="order-item">
+                  <img [src]="item.imageSrc" [alt]="item.imageAlt || item.title" />
+                  <div>
+                    <p class="item-title">{{ item.title }}</p>
+                    <p class="item-meta">Qty {{ item.qty }} · {{ item.priceAfter }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="order-footer">
+              <div>
+                <p class="order-total">Total {{ order.totalLabel }}</p>
+                <p class="order-updated">
+                  Updated {{ order.updatedAt | date: 'MMM d, y · h:mm a' }}
+                </p>
+              </div>
+
+              @if (auth.isAdmin()) {
+                <div class="admin-controls">
+                  <label class="status-field">
+                    <span>Set status</span>
+                    <select
+                      [ngModel]="draftStatus(order)"
+                      (ngModelChange)="onDraftChange(order.id, $event)"
+                      [name]="'status-' + order.id"
+                    >
+                      @for (step of steps; track step) {
+                        <option [ngValue]="step">{{ orders.statusLabel(step) }}</option>
+                      }
+                    </select>
+                  </label>
+                  <button type="button" class="ss-buy-btn ss-buy-btn--compact" (click)="applyStatus(order)">
+                    Save status
+                  </button>
+                  @if (order.status !== 'delivered') {
+                    <button type="button" class="ss-cart-btn ss-cart-btn--compact" (click)="advance(order)">
+                      Advance
+                    </button>
+                  }
+                </div>
+              } @else {
+                <p class="user-hint">Status updates are managed by StarStore admin.</p>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

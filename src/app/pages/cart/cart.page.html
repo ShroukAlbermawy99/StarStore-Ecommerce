@@ -1,0 +1,77 @@
+<section class="cart-page" aria-labelledby="cart-heading">
+  <div class="cart-inner">
+    <a routerLink="/" class="back-link">← Back to StarStore</a>
+
+    <header class="cart-header">
+      <p class="cart-kicker">Your bag</p>
+      <h1 id="cart-heading" class="cart-title">Shopping cart</h1>
+      <p class="cart-sub">
+        {{ cart.count() }} item{{ cart.count() === 1 ? '' : 's' }} ready for checkout
+      </p>
+    </header>
+
+    @if (cart.isEmpty()) {
+      <div class="empty-panel">
+        <p>Your cart is empty. Add something fun from the store.</p>
+        <a routerLink="/" class="ss-buy-btn">Browse StarStore</a>
+      </div>
+    } @else {
+      <div class="cart-grid">
+        <div class="cart-lines">
+          @for (line of cart.lines(); track line.id) {
+            <article class="cart-line">
+              <img
+                [src]="line.imageSrc"
+                [alt]="line.imageAlt || line.title"
+                width="88"
+                height="88"
+              />
+              <div class="line-copy">
+                @if (line.tag) {
+                  <p class="line-tag">{{ line.tag }}</p>
+                }
+                <h2 class="line-title">{{ line.title }}</h2>
+                <p class="line-price">{{ line.priceAfter }} each</p>
+              </div>
+              <div class="line-qty">
+                <button type="button" (click)="cart.setQty(line.id, line.qty - 1)" aria-label="Decrease quantity">
+                  −
+                </button>
+                <span>{{ line.qty }}</span>
+                <button type="button" (click)="cart.setQty(line.id, line.qty + 1)" aria-label="Increase quantity">
+                  +
+                </button>
+              </div>
+              <div class="line-side">
+                <p class="line-total">{{ lineTotal(line.priceAfter, line.qty) }}</p>
+                <button type="button" class="remove-btn" (click)="cart.remove(line.id)">Remove</button>
+              </div>
+            </article>
+          }
+        </div>
+
+        <aside class="cart-summary">
+          <h2>Order summary</h2>
+          <dl>
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{{ cart.totalLabel() }}</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd>Free</dd>
+            </div>
+            <div class="summary-total">
+              <dt>Total</dt>
+              <dd>{{ cart.totalLabel() }}</dd>
+            </div>
+          </dl>
+          <button type="button" class="ss-buy-btn checkout-btn" (click)="checkout()">
+            Checkout
+          </button>
+          <a routerLink="/orders" class="orders-link">Track orders →</a>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

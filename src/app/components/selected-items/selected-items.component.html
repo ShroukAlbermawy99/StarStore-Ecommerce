@@ -1,0 +1,40 @@
+<section class="selected" aria-labelledby="loot">
+  <div class="selected-inner">
+    <h2 id="loot" class="selected-title ss-nav-anchor">Selected Items for You</h2>
+
+    <div class="selected-grid">
+      @for (item of items; track item.id) {
+        <figure class="selected-card">
+          <div class="selected-media">
+            <img
+              [src]="item.imageSrc"
+              [alt]="item.imageAlt"
+              width="400"
+              height="400"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="selected-label">{{ item.label }}</figcaption>
+          <div class="ss-action-row selected-actions">
+            <button type="button" class="ss-cart-btn" (click)="addToCart(item, $event)">
+              Add to cart
+            </button>
+            <button type="button" class="ss-buy-btn" (click)="buyItem(item, $event)">Buy</button>
+          </div>
+        </figure>
+      }
+    </div>
+
+    <div class="selected-promo">
+      <h3 class="promo-title">
+        Free
+        <span class="promo-gradient">VIP Kids</span>
+        Update
+      </h3>
+      <p class="promo-sub">
+        Save time for parents — let StarStore surprise your kids.
+      </p>
+    </div>
+  </div>
+</section>

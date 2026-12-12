@@ -1,0 +1,84 @@
+<section class="keepsakes" aria-labelledby="services">
+  <div class="keepsakes-inner">
+    <header class="keepsakes-header">
+      <div class="keepsakes-heading-block">
+        <p class="keepsakes-kicker">Ready-Made Keepsakes</p>
+        <h2 id="services" class="keepsakes-title ss-nav-anchor">Personalized for Your Star</h2>
+      </div>
+      <p class="keepsakes-lead">
+        Make your child the centerpiece — name gear, hero story covers, glow room decor, and star-style shoutouts
+        parents can gift in minutes.
+      </p>
+    </header>
+
+    <div class="keepsakes-grid">
+      @for (item of items; track item.id; let i = $index) {
+        <article
+          class="keepsake-card"
+          [class.keepsake-card--up]="i % 2 === 0"
+          [class.keepsake-card--down]="i % 2 === 1"
+        >
+          <button type="button" class="keepsake-hit" (click)="openLightbox(item.id)">
+            <span class="keepsake-price">
+              <span class="price-before">{{ item.priceBefore }}</span>
+              <span class="price-after">{{ item.priceAfter }}</span>
+            </span>
+            <img [src]="item.imageSrc" [alt]="item.imageAlt" loading="lazy" decoding="async" />
+            <span class="keepsake-name">{{ item.title }}</span>
+          </button>
+          <div class="ss-action-row ss-action-row--compact keepsake-actions">
+            <button
+              type="button"
+              class="ss-cart-btn ss-cart-btn--compact"
+              (click)="addToCart(item, $event)"
+            >
+              Cart
+            </button>
+            <button
+              type="button"
+              class="ss-buy-btn ss-buy-btn--compact"
+              (click)="buyItem(item, $event)"
+            >
+              Buy
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  @if (selectedItem(); as item) {
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="item.title"
+      (click)="closeLightbox()"
+    >
+      <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close lightbox">
+        ×
+      </button>
+      <figure class="lightbox-figure" (click)="$event.stopPropagation()">
+        <img class="lightbox-image" [src]="item.imageSrc" [alt]="item.imageAlt" />
+        <figcaption class="lightbox-caption">
+          <div>
+            <h3 class="lightbox-title">{{ item.title }}</h3>
+            <p class="lightbox-blurb">{{ item.blurb }}</p>
+          </div>
+          <div class="lightbox-actions">
+            <p class="lightbox-prices">
+              <span class="price-before">{{ item.priceBefore }}</span>
+              <span class="price-after">{{ item.priceAfter }}</span>
+            </p>
+            <div class="ss-action-row">
+              <button type="button" class="ss-cart-btn" (click)="addToCart(item, $event)">
+                Add to cart
+              </button>
+              <button type="button" class="ss-buy-btn" (click)="buyItem(item, $event)">Buy</button>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  }
+</section>

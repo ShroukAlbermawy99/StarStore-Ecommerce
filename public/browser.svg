@@ -1,0 +1,22 @@
+<svg
+      class="h-7 w-7 shrink-0"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M16 2.5L18.8 11.2L28 12.2L21.2 18.1L23.2 27L16 22.4L8.8 27L10.8 18.1L4 12.2L13.2 11.2L16 2.5Z"
+        fill="url(#sparkGrad)"
+      />
+      <path
+        d="M24.5 4.5L25.4 7.2L28.2 7.6L26.1 9.4L26.7 12.1L24.5 10.7L22.3 12.1L22.9 9.4L20.8 7.6L23.6 7.2L24.5 4.5Z"
+        fill="#FBBF24"
+      />
+      <defs>
+        <linearGradient id="sparkGrad" x1="4" y1="2.5" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#A78BFA" />
+          <stop offset="1" stop-color="#FF5E7E" />
+        </linearGradient>
+      </defs>
+    </svg>

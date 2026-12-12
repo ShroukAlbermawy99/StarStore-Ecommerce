@@ -1,0 +1,100 @@
+<section
+  class="hero-stage relative mx-auto w-[calc(100%-32px)] max-w-[1340px] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_0_90px_rgba(79,70,229,0.28)]"
+  aria-label="Price Buster Festival hero"
+>
+  <div class="hero-glow pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+
+  <video
+    class="hero-bg-video absolute inset-0 z-0 h-full w-full object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+  >
+    <source src="https://assets.mixkit.co/videos/47176/47176-720.mp4" type="video/mp4" />
+    <source src="https://assets.mixkit.co/videos/12446/12446-720.mp4" type="video/mp4" />
+  </video>
+
+  <div class="fluid-fallback absolute inset-0 z-0" aria-hidden="true"></div>
+
+  <div class="hero-scrim absolute inset-0 z-[1]" aria-hidden="true"></div>
+
+  <div
+    class="title-band absolute top-[12%] left-1/2 z-20 w-full max-w-[780px] -translate-x-1/2 px-4 text-center"
+  >
+    <span
+      class="mega-pill mb-3 inline-flex items-center rounded-full px-4 py-1 text-[11px] font-extrabold uppercase tracking-widest text-white shadow-lg"
+    >
+      MEGA KIDS EVENT
+    </span>
+
+    <h1
+      class="hero-title mx-auto"
+      [class.hero-title--revealed]="titleRevealed()"
+      [class.hero-title--hidden]="!titleRevealed()"
+    >
+      Price Buster Festival
+    </h1>
+
+    <p
+      class="hero-subtitle mt-2 text-[15px] font-medium text-white/90"
+      [class.hero-subtitle--revealed]="subtitleRevealed()"
+    >
+      Real toys, instant game currency, doorstep science kits &amp; personalized birthday shoutouts.
+    </p>
+  </div>
+
+  <div class="cards-layer absolute inset-0 z-20">
+    @for (item of items; track item.id) {
+      <div [class]="'item-anchor ' + item.positionClass">
+        <article
+          [class]="
+            'item-card glass-card' +
+            (selectedItem() === item.id ? ' item-card--selected' : '')
+          "
+          (click)="selectItem(item.id)"
+          role="button"
+          [attr.aria-pressed]="selectedItem() === item.id"
+          tabindex="0"
+          (keydown.enter)="selectItem(item.id)"
+          (keydown.space)="selectItem(item.id); $event.preventDefault()"
+        >
+          <div [class]="'item-art ' + item.artClass">
+            <img
+              class="item-art-img"
+              [src]="item.imageSrc"
+              [alt]="item.imageAlt"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="item-copy">
+            <h3 class="item-title">{{ item.title }}</h3>
+            <!-- <p class="item-tag">{{ item.tag }}</p> -->
+            <div class="item-prices">
+              <span class="item-price-before">{{ item.priceBefore }}</span>
+              <span class="item-price-after">{{ item.priceAfter }}</span>
+            </div>
+            <!-- <div class="ss-action-row ss-action-row--compact item-actions">
+              <button
+                type="button"
+                class="ss-cart-btn ss-cart-btn--compact"
+                (click)="addToCart(item, $event)"
+              >
+                Cart
+              </button>
+              <button
+                type="button"
+                class="ss-buy-btn ss-buy-btn--compact"
+                (click)="buyItem(item, $event)"
+              >
+                Buy
+              </button>
+            </div>  -->
+          </div> 
+        </article>
+      </div>
+    }
+  </div>
+</section>

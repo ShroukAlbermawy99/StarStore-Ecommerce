@@ -1,0 +1,191 @@
+<section class="checkout" aria-labelledby="checkout-heading">
+  <div class="checkout-inner">
+    <a routerLink="/" class="back-link">← Back to StarStore</a>
+
+    @if (paid()) {
+      <div class="success-panel" role="status">
+        <p class="success-kicker">Bank payment recorded</p>
+        <h1 id="checkout-heading" class="success-title">Transfer confirmed</h1>
+        <p class="success-copy">
+          Thanks for shopping StarStore.
+          @if (lastOrder(); as order) {
+            Order <strong>{{ order.id }}</strong> is packing up for delivery.
+            @if (order.bankPayment; as bank) {
+              <br />
+              Payment reference: <strong>{{ bank.paymentReference }}</strong>
+            }
+          }
+        </p>
+        <div class="success-actions">
+          <a routerLink="/orders" class="ss-buy-btn success-btn">Track order</a>
+          <a routerLink="/" class="ghost-link">Keep shopping</a>
+        </div>
+      </div>
+    } @else {
+      <header class="checkout-header">
+        <p class="checkout-kicker">Bank transfer checkout</p>
+        <h1 id="checkout-heading" class="checkout-title">
+          {{ mode() === 'cart' ? 'Pay your cart by bank' : 'Pay by bank transfer' }}
+        </h1>
+        <p class="checkout-account">
+          Ordering as <strong>{{ auth.user()?.name }}</strong>
+          ({{ auth.user()?.role }}) — tracked under this account.
+        </p>
+      </header>
+
+      <div class="checkout-grid">
+        <aside class="order-card">
+          <h2 class="order-heading">
+            {{ mode() === 'cart' ? 'Cart items' : 'Your item' }}
+          </h2>
+
+          @if (hasItems()) {
+            <div class="checkout-lines">
+              @for (line of lines(); track line.id) {
+                <div class="order-product">
+                  <img
+                    [src]="line.imageSrc"
+                    [alt]="line.imageAlt || line.title"
+                    width="88"
+                    height="88"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <div class="order-copy">
+                    @if (line.tag) {
+                      <p class="order-tag">{{ line.tag }}</p>
+                    }
+                    <h3 class="order-title">{{ line.title }}</h3>
+                    <p class="order-prices">
+                      @if (line.priceBefore) {
+                        <span class="price-before">{{ line.priceBefore }}</span>
+                      }
+                      <span class="price-after">{{ line.priceAfter }}</span>
+                      <span class="qty-chip">×{{ line.qty }}</span>
+                    </p>
+                    <p class="line-subtotal">{{ lineTotal(line.priceAfter, line.qty) }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="order-empty">
+              No items selected yet.
+              <a routerLink="/">Browse the store</a>
+              or open your
+              <a routerLink="/cart">cart</a>.
+            </p>
+          }
+
+          <dl class="order-totals">
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{{ totalLabel() }}</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd>Free</dd>
+            </div>
+            <div class="order-total-row">
+              <dt>Total due</dt>
+              <dd>{{ totalLabel() }}</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <form class="pay-card" (ngSubmit)="submitPay()">
+          <h2 class="pay-heading">Bank transfer</h2>
+
+          @if (merchant(); as bank) {
+            <div class="bank-merchant">
+              <p class="bank-merchant-title">Pay to StarStore</p>
+              <dl class="bank-merchant-grid">
+                <div>
+                  <dt>Account name</dt>
+                  <dd>{{ bank.accountName }}</dd>
+                </div>
+                <div>
+                  <dt>Bank</dt>
+                  <dd>{{ bank.bankName }}</dd>
+                </div>
+                <div>
+                  <dt>IBAN</dt>
+                  <dd>{{ bank.iban }}</dd>
+                </div>
+                <div>
+                  <dt>BIC</dt>
+                  <dd>{{ bank.bic }}</dd>
+                </div>
+                <div>
+                  <dt>Currency</dt>
+                  <dd>{{ bank.currency }}</dd>
+                </div>
+              </dl>
+            </div>
+          } @else if (merchantError(); as message) {
+            <p class="pay-error" role="alert">{{ message }}</p>
+          } @else {
+            <p class="method-note">Loading StarStore bank details…</p>
+          }
+
+          <p class="method-note">
+            Enter the bank account you are paying from. The API validates the IBAN checksum and stores a payment reference on the order.
+          </p>
+
+          <div class="field-grid">
+            <label class="field field--full">
+              <span>Account holder</span>
+              <input
+                type="text"
+                autocomplete="name"
+                [ngModel]="bankHolder()"
+                (ngModelChange)="bankHolder.set($event)"
+                name="bankHolder"
+                placeholder="Alex Parent"
+                required
+              />
+            </label>
+            <label class="field field--full">
+              <span>Your bank name</span>
+              <input
+                type="text"
+                [ngModel]="bankName()"
+                (ngModelChange)="bankName.set($event)"
+                name="bankName"
+                placeholder="Your Bank AG"
+                required
+              />
+            </label>
+            <label class="field field--full">
+              <span>Your IBAN</span>
+              <input
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                [ngModel]="bankIban()"
+                (ngModelChange)="formatIban($event)"
+                name="bankIban"
+                placeholder="DE89 3704 0044 0532 0130 00"
+                required
+              />
+            </label>
+          </div>
+
+          @if (error(); as message) {
+            <p class="pay-error" role="alert">{{ message }}</p>
+          }
+
+          <button
+            type="submit"
+            class="ss-buy-btn pay-submit"
+            [disabled]="submitting() || !hasItems() || !merchant()"
+          >
+            {{ submitting() ? 'Confirming bank payment…' : 'Pay ' + totalLabel() + ' by bank' }}
+          </button>
+
+          <p class="pay-secure">Bank rails checkout · IBAN validated on client and server</p>
+        </form>
+      </div>
+    }
+  </div>
+</section>

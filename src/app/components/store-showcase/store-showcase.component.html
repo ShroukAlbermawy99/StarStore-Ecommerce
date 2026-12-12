@@ -1,0 +1,101 @@
+<section class="showcase" aria-labelledby="showcase-heading">
+  <div class="showcase-inner">
+    <div class="showcase-copy">
+      <span class="showcase-kicker">BUILT FOR KIDS FIRST</span>
+      <h2 id="showcase-heading" class="showcase-title">
+        Toys, game loot &amp; surprise worlds kids love
+      </h2>
+      <a href="#toys" class="showcase-cta">
+        Explore the store
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="showcase-watermark" aria-hidden="true">star store</p>
+    </div>
+
+    <div class="showcase-stage" aria-hidden="false">
+      <img
+        class="prop prop-main"
+        src="/showcase/hero-prop.jpg"
+        alt="Colorful kids robot toy and foam blaster"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <img
+        class="prop prop-side"
+        src="/showcase/side-prop.jpg"
+        alt="Kids storybooks and soft plush fox"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <article class="float-card float-card--top">
+        <img src="/showcase/card-toys.jpg" alt="" loading="lazy" decoding="async" />
+        <div class="float-card-meta">
+          <p>Discover toys &amp; cool tools made for adventure.</p>
+          <div class="ss-action-row ss-action-row--compact">
+            <button
+              type="button"
+              class="ss-cart-btn ss-cart-btn--compact"
+              (click)="addToCart('toys', $event)"
+            >
+              Cart
+            </button>
+            <button
+              type="button"
+              class="ss-buy-btn ss-buy-btn--compact"
+              (click)="buyFeature('toys', $event)"
+            >
+              Buy
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="float-card float-card--mid">
+        <img src="/showcase/card-games.jpg" alt="" loading="lazy" decoding="async" />
+        <div class="float-card-meta float-card-meta--solo">
+          <div class="ss-action-row ss-action-row--compact">
+            <button
+              type="button"
+              class="ss-cart-btn ss-cart-btn--compact"
+              (click)="addToCart('games', $event)"
+            >
+              Cart
+            </button>
+            <button
+              type="button"
+              class="ss-buy-btn ss-buy-btn--compact"
+              (click)="buyFeature('games', $event)"
+            >
+              Buy
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="float-card float-card--bottom">
+        <img src="/showcase/card-stories.jpg" alt="" loading="lazy" decoding="async" />
+        <div class="float-card-meta">
+          <p>Stories, series &amp; surprise services delivered fast.</p>
+          <div class="ss-action-row ss-action-row--compact">
+            <button
+              type="button"
+              class="ss-cart-btn ss-cart-btn--compact"
+              (click)="addToCart('stories', $event)"
+            >
+              Cart
+            </button>
+            <button
+              type="button"
+              class="ss-buy-btn ss-buy-btn--compact"
+              (click)="buyFeature('stories', $event)"
+            >
+              Buy
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

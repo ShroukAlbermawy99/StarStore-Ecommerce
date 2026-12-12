@@ -1,0 +1,74 @@
+<section class="login-page" aria-labelledby="login-heading">
+  <div class="login-inner">
+    <a routerLink="/" class="back-link">← Back to StarStore</a>
+
+    <header class="login-header">
+      <p class="login-kicker">Account access</p>
+      <h1 id="login-heading" class="login-title">Sign in to track orders</h1>
+      <p class="login-sub">
+        Users can view their own tracked orders. Admins can update every order’s status.
+      </p>
+    </header>
+
+    <div class="login-grid">
+      <form class="login-card" (ngSubmit)="submit()">
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            name="email"
+            autocomplete="username"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            placeholder="user@starstore.com"
+          />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            placeholder="••••••••"
+          />
+        </label>
+
+        @if (error(); as message) {
+          <p class="login-error" role="alert">{{ message }}</p>
+        }
+
+        <button type="submit" class="ss-buy-btn login-submit" [disabled]="busy()">
+          {{ busy() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+
+      <aside class="demo-card">
+        <h2>Demo accounts</h2>
+        <p class="demo-copy">Use a quick login or the credentials below.</p>
+
+        <div class="demo-actions">
+          <button type="button" class="ss-cart-btn" (click)="quickLogin('user')">
+            Continue as User
+          </button>
+          <button type="button" class="ss-buy-btn" (click)="quickLogin('admin')">
+            Continue as Admin
+          </button>
+        </div>
+
+        <ul class="demo-list">
+          @for (account of demos(); track account.id) {
+            <li>
+              <strong>{{ account.role === 'admin' ? 'Admin' : 'User' }}</strong>
+              <span>{{ account.email }}</span>
+              <span class="demo-pass">
+                {{ account.role === 'admin' ? 'admin123' : 'user123' }}
+              </span>
+            </li>
+          }
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

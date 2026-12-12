@@ -1,0 +1,56 @@
+<section class="features" aria-labelledby="features-heading">
+  <div class="features-glow" aria-hidden="true"></div>
+
+  <div class="features-inner">
+    <div class="features-layout">
+      <div class="features-collage" aria-hidden="true">
+        @for (image of collageImages; track image.src; let i = $index) {
+          <img
+            [class]="'collage-card collage-card--' + (i + 1)"
+            [src]="image.src"
+            [alt]="image.alt"
+            loading="lazy"
+            decoding="async"
+          />
+        }
+      </div>
+
+      <div class="features-copy">
+        <p class="features-kicker">Why families stay</p>
+        <h2 id="features-heading" class="features-title">Features Never Stop</h2>
+
+        <ul class="features-list">
+          @for (feature of features; track feature.id) {
+            <li class="feature-item">
+              <span class="feature-icon" aria-hidden="true">{{ feature.icon }}</span>
+              <div>
+                <h3 class="feature-name">{{ feature.title }}</h3>
+                <p class="feature-desc">{{ feature.description }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-cta">
+    <p class="cta-kicker">Made for kids · Loved by parents</p>
+    <h3 class="cta-title">Start your StarStore adventure today</h3>
+    <a href="#toys" class="cta-btn">Explore Price Buster Deals</a>
+    <p class="cta-note">StarStore © 2026. Toys, loot, stories &amp; personalized keepsakes.</p>
+  </div>
+
+  <!-- <div class="features-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      @for (group of [0, 1]; track group) {
+        <div class="ticker-group">
+          @for (label of tickerItems; track $index) {
+            <span class="ticker-item">{{ label }}</span>
+            <span class="ticker-star">✦</span>
+          }
+        </div>
+      }
+    </div>
+  </div> -->
+</section>

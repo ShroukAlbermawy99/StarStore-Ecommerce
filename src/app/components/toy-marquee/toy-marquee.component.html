@@ -1,0 +1,95 @@
+<section class="toy-marquee" id="toys-collection" aria-labelledby="toy-marquee-heading">
+  <div class="toy-marquee-inner">
+    <header class="toy-marquee-header">
+      <h2 id="toy-marquee-heading" class="toy-marquee-title">
+        Pre-made Collection of Toys Kids Love
+      </h2>
+      <p class="toy-marquee-sub">
+        A slow 3D ring of toys — hover to pause, click a card to open the photo lightbox.
+      </p>
+    </header>
+
+    <div
+      class="ring-stage"
+      aria-label="3D rotating toy ring"
+      (mouseenter)="paused.set(true)"
+      (mouseleave)="paused.set(false)"
+    >
+      <div class="ring-orbit" [class.ring-orbit--paused]="paused()">
+        @for (toy of toys; track toy.id; let i = $index) {
+          <article class="ring-card" [style.transform]="cardTransform(i)">
+            <button
+              type="button"
+              class="ring-card-hit"
+              (click)="openLightbox(toy, $event)"
+            >
+              <span class="toy-price">
+                <span class="toy-price-before">{{ toy.priceBefore }}</span>
+                <span class="toy-price-after">{{ toy.priceAfter }}</span>
+              </span>
+              <img
+                [src]="toy.imageSrc"
+                [alt]="toy.imageAlt"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="toy-name">{{ toy.title }}</span>
+            </button>
+            <div class="ss-action-row ss-action-row--compact ss-action-row--on-light toy-actions">
+              <button
+                type="button"
+                class="ss-cart-btn ss-cart-btn--compact"
+                (click)="addToCart(toy, $event)"
+              >
+                Cart
+              </button>
+              <button
+                type="button"
+                class="ss-buy-btn ss-buy-btn--compact"
+                (click)="buyToy(toy, $event)"
+              >
+                Buy
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (selectedToy(); as toy) {
+    <div
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="toy.title"
+      (click)="closeLightbox()"
+    >
+      <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close lightbox">
+        ×
+      </button>
+
+      <figure class="lightbox-figure" (click)="$event.stopPropagation()">
+        <img class="lightbox-image" [src]="toy.imageSrc" [alt]="toy.imageAlt" />
+        <figcaption class="lightbox-caption">
+          <div class="lightbox-copy">
+            <h3 class="lightbox-title">{{ toy.title }}</h3>
+            <p class="lightbox-blurb">{{ toy.blurb }}</p>
+          </div>
+          <div class="lightbox-actions">
+            <p class="lightbox-prices">
+              <span class="price-before">{{ toy.priceBefore }}</span>
+              <span class="price-after">{{ toy.priceAfter }}</span>
+            </p>
+            <div class="ss-action-row">
+              <button type="button" class="ss-cart-btn" (click)="addToCart(toy, $event)">
+                Add to cart
+              </button>
+              <button type="button" class="ss-buy-btn" (click)="buyToy(toy, $event)">Buy</button>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  }
+</section>

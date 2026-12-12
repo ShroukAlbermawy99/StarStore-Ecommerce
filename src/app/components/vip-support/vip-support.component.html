@@ -1,0 +1,52 @@
+<section class="vip" id="vip" aria-labelledby="vip-heading">
+  <div class="vip-inner">
+    <header class="vip-header">
+      <h2 id="vip-heading" class="vip-title">
+        Free
+        <span class="vip-gradient">VIP Kids</span>
+        Support
+      </h2>
+      <p class="vip-subtitle">Save Your Time and Let StarStore Delight Your Kids</p>
+    </header>
+
+    <div class="vip-body">
+      <div class="vip-visual">
+        <div class="vip-glow" aria-hidden="true"></div>
+        <img
+          class="vip-mascot"
+          src="/vip/mascot.jpg?v=3"
+          alt="Friendly StarStore robot helper"
+          width="360"
+          height="360"
+          loading="eager"
+          decoding="async"
+        />
+
+        <div class="helper-card" aria-label="Quick helper actions">
+          <div class="helper-top">
+            <span class="helper-dot" aria-hidden="true"></span>
+            <span class="helper-dot" aria-hidden="true"></span>
+            <span class="helper-dot" aria-hidden="true"></span>
+            <p class="helper-prompt">How can I help you?</p>
+          </div>
+          <div class="helper-actions">
+            @for (action of helperActions; track action) {
+              <button type="button" class="helper-chip">{{ action }}</button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="vip-features">
+        @for (feature of features; track feature.highlight) {
+          <p class="feature-pill">
+            {{ feature.before }}<span class="feature-mark">{{ feature.highlight }}</span>{{ feature.after }}
+          </p>
+        }
+        <p class="vip-note">
+          *VIP discounts apply to toys, game loot, surprise services, and story packs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

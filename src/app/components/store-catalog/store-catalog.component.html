@@ -1,0 +1,61 @@
+<section class="catalog" aria-labelledby="toys">
+  <div class="catalog-inner">
+    <header class="catalog-header">
+      <p class="catalog-kicker">Browse StarStore</p>
+      <h2 id="toys" class="catalog-title ss-nav-anchor">Pick your next adventure</h2>
+    </header>
+
+    <div class="catalog-layout">
+      <aside class="categories-card" aria-label="Product categories">
+        <h3 class="categories-title">Categories</h3>
+        <ul class="categories-list">
+          @for (option of categoryOptions(); track option.id) {
+            <li>
+              <button
+                type="button"
+                class="category-row"
+                [class.category-row--active]="activeCategory() === option.id"
+                (click)="selectCategory(option.id)"
+              >
+                <span class="category-check" aria-hidden="true"></span>
+                <span class="category-label">{{ option.label }}</span>
+                <span class="category-count">{{ categoryCounts()[option.id] }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </aside>
+
+      <div class="products-grid" role="list">
+        @for (product of filteredProducts(); track product.id) {
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <img
+                [src]="product.imageSrc"
+                [alt]="product.imageAlt"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">{{ product.title }}</h3>
+              <p class="product-tags">{{ product.categoryLabel }}</p>
+              <p class="product-prices">
+                <span class="price-before">{{ product.priceBefore }}</span>
+                <span class="price-after">{{ product.priceAfter }}</span>
+              </p>
+              <div class="ss-action-row ss-action-row--on-light">
+                <button type="button" class="ss-cart-btn" (click)="addToCart(product, $event)">
+                  Add to cart
+                </button>
+                <button type="button" class="ss-buy-btn" (click)="buyProduct(product, $event)">
+                  Buy
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

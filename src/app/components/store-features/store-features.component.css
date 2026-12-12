@@ -1,0 +1,305 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.features {
+  position: relative;
+  width: 100%;
+  padding-top: 56px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(124, 58, 237, 0.28), transparent 34%),
+    radial-gradient(circle at 82% 30%, rgba(56, 189, 248, 0.18), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.35), transparent 45%),
+    var(--ss-bg);
+}
+
+.features-glow {
+  position: absolute;
+  left: 8%;
+  top: 12%;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.35), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.features-inner {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  width: calc(100% - 32px);
+  max-width: 1340px;
+  padding-bottom: 48px;
+}
+
+.features-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(300px, 0.95fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.features-collage {
+  position: relative;
+  min-height: 420px;
+}
+
+.collage-card {
+  position: absolute;
+  width: min(42%, 210px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  background: #181636;
+}
+
+.collage-card--1 {
+  left: 8%;
+  top: 8%;
+  transform: rotate(-18deg);
+  z-index: 2;
+}
+
+.collage-card--2 {
+  left: 38%;
+  top: 0;
+  transform: rotate(10deg);
+  z-index: 3;
+}
+
+.collage-card--3 {
+  left: 2%;
+  top: 42%;
+  transform: rotate(8deg);
+  z-index: 1;
+}
+
+.collage-card--4 {
+  left: 34%;
+  top: 36%;
+  transform: rotate(-8deg);
+  z-index: 4;
+}
+
+.collage-card--5 {
+  left: 62%;
+  top: 18%;
+  transform: rotate(16deg);
+  z-index: 2;
+}
+
+.collage-card--6 {
+  left: 58%;
+  top: 48%;
+  transform: rotate(-14deg);
+  z-index: 3;
+}
+
+.features-kicker {
+  margin: 0 0 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.features-title {
+  margin: 0 0 22px;
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ss-text);
+}
+
+.features-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.feature-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.feature-icon {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1.5px solid #2dd4bf;
+  color: #5eead4;
+  font-size: 14px;
+  font-weight: 800;
+  background: rgba(45, 212, 191, 0.08);
+}
+
+.feature-name {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ss-text);
+}
+
+.feature-desc {
+  margin: 4px 0 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ss-muted);
+}
+
+.features-ticker {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 45%, #a855f7 100%);
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: tickerMove 32s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.ticker-item {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ticker-star {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 18px;
+}
+
+.features-cta {
+  position: relative;
+  z-index: 1;
+  padding: 64px 20px 48px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 120%, rgba(124, 58, 237, 0.55), transparent 60%),
+    linear-gradient(180deg, transparent 0%, rgba(76, 29, 149, 0.35) 100%);
+}
+
+.cta-kicker {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.cta-title {
+  margin: 12px auto 0;
+  max-width: 640px;
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ss-text);
+}
+
+.cta-btn {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
+  color: #06281d;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.35);
+}
+
+.cta-note {
+  margin: 22px 0 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@keyframes tickerMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 980px) {
+  .features-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .features-collage {
+    min-height: 340px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .features-inner {
+    width: calc(100% - 24px);
+  }
+
+  .collage-card {
+    width: min(40%, 150px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
+  .features-ticker {
+    overflow-x: auto;
+  }
+}

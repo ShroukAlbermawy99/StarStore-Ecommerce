@@ -1,0 +1,118 @@
+<header
+  class="relative z-50 mx-auto flex h-[84px] w-full max-w-[1380px] items-center justify-between gap-4 px-6 lg:px-10"
+>
+  <a routerLink="/" class="flex items-center gap-2 text-white no-underline" aria-label="StarStore home">
+    <svg
+      class="h-7 w-7 shrink-0"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M16 2.5L18.8 11.2L28 12.2L21.2 18.1L23.2 27L16 22.4L8.8 27L10.8 18.1L4 12.2L13.2 11.2L16 2.5Z"
+        fill="url(#sparkGrad)"
+      />
+      <path
+        d="M24.5 4.5L25.4 7.2L28.2 7.6L26.1 9.4L26.7 12.1L24.5 10.7L22.3 12.1L22.9 9.4L20.8 7.6L23.6 7.2L24.5 4.5Z"
+        fill="#FBBF24"
+      />
+      <defs>
+        <linearGradient id="sparkGrad" x1="4" y1="2.5" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#A78BFA" />
+          <stop offset="1" stop-color="#FF5E7E" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span
+      class="text-[24px] font-black uppercase tracking-wider text-white"
+      style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900"
+    >
+      StarStore
+    </span>
+  </a>
+
+  <nav
+    class="hidden items-center gap-8 text-[14px] font-medium text-white/85 md:flex"
+    style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600"
+    aria-label="Primary"
+  >
+    <a
+      href="#toys"
+      class="transition-colors hover:text-white"
+      (click)="scrollToSection($event, 'toys')"
+    >
+      Toys &amp; Tools
+    </a>
+    <a
+      href="#loot"
+      class="transition-colors hover:text-white"
+      (click)="scrollToSection($event, 'loot')"
+    >
+      Game Loot
+    </a>
+    <a
+      href="#services"
+      class="transition-colors hover:text-white"
+      (click)="scrollToSection($event, 'services')"
+    >
+      Kids Services
+    </a>
+    <a
+      href="#stories"
+      class="relative transition-colors hover:text-white"
+      (click)="scrollToSection($event, 'stories')"
+    >
+      Stories &amp; Series
+      <span
+        class="absolute -top-3 -right-6 rounded-[4px] bg-[#10B981] px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-white"
+      >
+        -20% VIP
+      </span>
+    </a>
+  </nav>
+
+  <div class="flex items-center gap-2 sm:gap-3">
+    <a
+      routerLink="/cart"
+      routerLinkActive="nav-chip--active"
+      class="nav-chip"
+      [attr.aria-label]="'Cart with ' + cart.count() + ' items'"
+    >
+      Cart
+      @if (cart.count()) {
+        <span class="nav-badge">{{ cart.count() }}</span>
+      }
+    </a>
+    <a
+      routerLink="/orders"
+      routerLinkActive="nav-chip--active"
+      class="nav-chip"
+      [attr.aria-label]="'Orders, ' + orders.activeCount() + ' in progress'"
+    >
+      Orders
+      @if (auth.isLoggedIn() && orders.activeCount()) {
+        <span class="nav-badge nav-badge--orders">{{ orders.activeCount() }}</span>
+      }
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <div class="account-chip" [attr.data-role]="auth.user()?.role">
+        <span class="account-name">{{ auth.user()?.name }}</span>
+        <span class="account-role">{{ auth.user()?.role }}</span>
+      </div>
+      <button type="button" class="nav-chip" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="nav-chip--active" class="nav-chip">Sign in</a>
+    }
+
+    <button
+      type="button"
+      class="cta-btn hidden h-[42px] rounded-[10px] px-6 text-[14px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] xl:inline-flex"
+      [class.cta-btn--active]="vipActive()"
+      (click)="toggleVip()"
+    >
+      {{ vipActive() ? 'VIP Member ✓' : 'Join VIP Club' }}
+    </button>
+  </div>
+</header>

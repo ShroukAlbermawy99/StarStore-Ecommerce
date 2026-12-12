@@ -1,0 +1,88 @@
+<section class="sponsor-section" aria-labelledby="sponsor-heading">
+  <div class="sponsor-inner">
+    <header class="sponsor-header">
+      <p class="sponsor-kicker">Game Loot Spotlight</p>
+      <h2 id="sponsor-heading" class="sponsor-heading">Sponsored StarGems Deal</h2>
+      <p class="sponsor-sub">Tap the circle to watch how kids unlock gems fast</p>
+    </header>
+
+    <div class="sponsor-stage" [class.sponsor-stage--open]="open()">
+      @if (!open()) {
+        <button
+          type="button"
+          class="sponsor-circle"
+          (click)="openPanel()"
+          aria-expanded="false"
+          aria-controls="sponsor-player"
+          aria-label="Open sponsored robot kit video"
+        >
+          <img [src]="sponsored.thumbSrc" [alt]="sponsored.title" width="280" height="280" />
+          <span class="play-badge" aria-hidden="true">▶</span>
+          <span class="circle-ring" aria-hidden="true"></span>
+        </button>
+        <p class="circle-caption">{{ sponsored.title }}</p>
+        <p class="circle-tag">{{ sponsored.tag }}</p>
+        <div class="ss-action-row circle-actions">
+          <button type="button" class="ss-cart-btn" (click)="addToCart($event)">Add to cart</button>
+          <button type="button" class="ss-buy-btn" (click)="buySponsored($event)">Buy</button>
+        </div>
+      } @else {
+        <div
+          id="sponsor-player"
+          class="sponsor-player"
+          role="region"
+          aria-label="Sponsored product video"
+        >
+          <div class="player-chrome">
+            <span class="chrome-dot chrome-dot--red" aria-hidden="true"></span>
+            <span class="chrome-dot chrome-dot--yellow" aria-hidden="true"></span>
+            <span class="chrome-dot chrome-dot--green" aria-hidden="true"></span>
+            <p class="chrome-label">Sponsored Spotlight</p>
+            <button
+              type="button"
+              class="player-close"
+              (click)="closePanel()"
+              aria-label="Close sponsored video"
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="player-video">
+            <video
+              class="sponsor-video"
+              controls
+              autoplay
+              muted
+              playsinline
+              [attr.poster]="sponsored.thumbSrc"
+            >
+              <source src="https://assets.mixkit.co/videos/47176/47176-720.mp4" type="video/mp4" />
+              <source src="https://assets.mixkit.co/videos/12446/12446-720.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="player-info">
+            <div class="player-copy">
+              <p class="player-tag">{{ sponsored.tag }}</p>
+              <h3 class="player-title">{{ sponsored.title }}</h3>
+              <p class="player-blurb">{{ sponsored.blurb }}</p>
+            </div>
+            <div class="player-buy">
+              <p class="player-prices">
+                <span class="price-before">{{ sponsored.priceBefore }}</span>
+                <span class="price-after">{{ sponsored.priceAfter }}</span>
+              </p>
+              <div class="ss-action-row ss-action-row--on-light">
+                <button type="button" class="ss-cart-btn" (click)="addToCart($event)">
+                  Add to cart
+                </button>
+                <button type="button" class="ss-buy-btn" (click)="buySponsored($event)">Buy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

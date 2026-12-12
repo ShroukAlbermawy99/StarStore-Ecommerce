@@ -1,0 +1,91 @@
+# Compiled / build output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+*.tsbuildinfo
+
+# Dependencies
+/node_modules
+/server/node_modules
+
+# Logs & debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Angular / tooling caches
+/.angular/cache
+.sass-cache/
+.eslintcache
+.stylelintcache
+.turbo/
+.cache/
+
+# Tests & coverage
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+/connect.lock
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.*
+
+# Local overrides
+*.local
+*.local.*
+
+# API runtime data (keep folder via .gitkeep)
+/server/data/*.json
+!/server/data/.gitkeep
+
+# IDE / editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.swp
+*~
+
+# VS Code (keep shared snippets optional)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.history/*
+
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Agent / local tooling (never publish)
+.kilo/
+.cursor/
+.grok/
+agent-transcripts/
+.agent-tools/
+
+# Private interview / portfolio talking docs (local only)
+/private/
+*.docx
+~$*.docx

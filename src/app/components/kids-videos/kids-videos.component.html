@@ -1,0 +1,70 @@
+<section class="kids-videos" aria-labelledby="stories">
+  <div class="kids-videos-inner">
+    <header class="kids-videos-header">
+      <p class="kids-videos-kicker">Stories &amp; Series</p>
+      <h2 id="stories" class="kids-videos-title ss-nav-anchor">
+        Movies kids love to watch again
+      </h2>
+      <p class="kids-videos-sub">
+        Safe, fun kids movies and story adventures — shift to browse the lineup.
+      </p>
+    </header>
+
+    <div class="carousel">
+      <button type="button" class="shift-btn shift-btn--prev" (click)="prev()" aria-label="Previous movies">
+        ‹
+      </button>
+
+      <div class="video-grid">
+        @for (movie of videos(); track movie.id; let i = $index) {
+          <article class="video-card" [class.video-card--focus]="i === 0">
+            <div class="video-frame">
+              <span class="movie-badge">{{ movie.badge }}</span>
+              <video
+                [attr.poster]="movie.poster"
+                [attr.src]="movie.src"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+            <div class="video-meta">
+              <h3 class="video-title">{{ movie.title }}</h3>
+              <p class="video-caption">{{ movie.caption }}</p>
+              <p class="movie-meta-row">
+                <span>{{ movie.age }}</span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span>{{ movie.runtime }}</span>
+              </p>
+              <div class="ss-action-row video-actions">
+                <button type="button" class="ss-cart-btn" (click)="addToCart(movie, $event)">
+                  Add to cart
+                </button>
+                <button type="button" class="ss-buy-btn" (click)="buyMovie(movie, $event)">
+                  Buy
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <button type="button" class="shift-btn shift-btn--next" (click)="next()" aria-label="Next movies">
+        ›
+      </button>
+    </div>
+
+    <div class="carousel-dots" role="tablist" aria-label="Movie lineup">
+      @for (movie of allVideos; track movie.id; let i = $index) {
+        <button
+          type="button"
+          class="dot"
+          [class.dot--active]="activeDot() === i"
+          (click)="goTo(i)"
+          [attr.aria-label]="'Show ' + movie.title"
+          [attr.aria-selected]="activeDot() === i"
+        ></button>
+      }
+    </div>
+  </div>
+</section>
