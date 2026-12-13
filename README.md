@@ -16,8 +16,9 @@ Angular 22 kids storefront for a **Price Buster Festival** — toys, game loot, 
 - Personalized keepsakes gallery + lightbox
 - **3D ring toy carousel** (hover to pause, click for lightbox)
 - Features finale with ticker + CTA
-- **Bidirectional scroll reveals** (enter + exit while scrolling up or down, whole session)
+- Bidirectional scroll reveals (desktop; see notes)
 - Cart with quantity controls (`localStorage`)
+- Design references in companion [Figma repo](https://github.com/ShroukAlbermawy99/StarStoreFigmaDesign)
 - **Bank-transfer checkout only** — merchant details from API, IBAN MOD-97 on client & server, payment reference on orders
 - Express API for auth sessions, merchant bank details, and order storage
 - User & admin roles for order tracking and status updates
@@ -101,10 +102,20 @@ Enter an account holder and bank name, then confirm. The API rejects invalid IBA
 
 Orders and sessions are written under `server/data/` (gitignored runtime JSON; folder kept with `.gitkeep`).
 
+## Design (Figma)
+
+UI source of truth lives in Figma; screenshots and export slots live in a **separate** design repo:
+
+- **Figma file:** [shrouk-albermawy-s-team-library](https://www.figma.com/design/CuZTJ7Xjxb4Qz5xmnXyzfv/shrouk-albermawy-s-team-library?node-id=3313-158&p=f&t=JZCLQbcgQGwzE10N-0)
+- **Design GitHub:** [StarStoreFigmaDesign](https://github.com/ShroukAlbermawy99/StarStoreFigmaDesign) (`assets/` desktop & mobile captures, `exports/` handoff files)
+
+Local clone often sits at `figma/` next to this app (its own git remote).
+
 ## Project structure
 
 ```text
 StarStore/
+├── figma/                  # Optional local clone of StarStoreFigmaDesign (separate git)
 ├── public/                 # Static images & media
 ├── server/                 # Express API
 │   ├── data/               # Runtime orders/sessions (.gitkeep only in git)

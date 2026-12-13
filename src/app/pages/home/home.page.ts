@@ -41,16 +41,30 @@ export class HomePageComponent {
         return;
       }
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const smallMq = window.matchMedia('(max-width: 700px)');
+      const reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const showAll = () => {
         for (const node of nodes) {
           node.classList.add('ss-reveal--in');
+          delete node.dataset['scroll'];
         }
-        return;
+      };
+
+      // Small media: no reveal animation (keeps 3D carousel stable).
+      if (smallMq.matches || reduceMq.matches) {
+        showAll();
       }
 
       let ticking = false;
 
       const syncReveals = () => {
+        if (smallMq.matches || reduceMq.matches) {
+          showAll();
+          ticking = false;
+          return;
+        }
+
         const viewH = window.innerHeight;
         const enterLine = viewH * 0.88;
         const exitLine = viewH * 0.1;
@@ -81,10 +95,12 @@ export class HomePageComponent {
       syncReveals();
       window.addEventListener('scroll', onScrollOrResize, { passive: true });
       window.addEventListener('resize', onScrollOrResize);
+      smallMq.addEventListener('change', syncReveals);
 
       this.destroyRef.onDestroy(() => {
         window.removeEventListener('scroll', onScrollOrResize);
         window.removeEventListener('resize', onScrollOrResize);
+        smallMq.removeEventListener('change', syncReveals);
       });
     });
   }
